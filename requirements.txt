@@ -1,0 +1,2 @@
+# SQLite est inclus dans la bibliothèque standard de Python.
+mysql-connector-python>=9.0
