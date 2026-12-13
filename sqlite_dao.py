@@ -36,6 +36,10 @@ class SQLiteDAO:
             raise RuntimeError(f"Erreur SQLite lors de la création des tables : {exc}") from exc
 
     def ajouter_produit(self, produit):
+        if not produit.nom.strip():
+            raise ValueError("Le nom du produit est obligatoire.")
+        if produit.prix < 0:
+            raise ValueError("Le prix ne peut pas être négatif.")
         try:
             with self._connexion() as conn:
                 cursor = conn.execute(
@@ -47,6 +51,8 @@ class SQLiteDAO:
             raise RuntimeError(f"Impossible d'ajouter le produit : {exc}") from exc
 
     def ajouter_client(self, client):
+        if not client.nom.strip() or not client.email.strip():
+            raise ValueError("Le nom et l'email du client sont obligatoires.")
         try:
             with self._connexion() as conn:
                 cursor = conn.execute(
