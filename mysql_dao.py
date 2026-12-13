@@ -79,12 +79,18 @@ class MySQLDAO:
                 conn.close()
 
     def ajouter_produit(self, produit):
+        if not produit.nom.strip():
+            raise ValueError("Le nom du produit est obligatoire.")
+        if produit.prix < 0:
+            raise ValueError("Le prix ne peut pas être négatif.")
         return self._ajouter(
             "INSERT INTO produits (nom, prix) VALUES (%s, %s)",
             (produit.nom, produit.prix),
         )
 
     def ajouter_client(self, client):
+        if not client.nom.strip() or not client.email.strip():
+            raise ValueError("Le nom et l'email du client sont obligatoires.")
         return self._ajouter(
             "INSERT INTO clients (nom, email) VALUES (%s, %s)",
             (client.nom, client.email),
